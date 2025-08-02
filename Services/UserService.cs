@@ -28,14 +28,7 @@ namespace TelegramBotApi.Services
         {
             var res = await db.TelegramUsers.FirstOrDefaultAsync(u => u.TelegramUserId == user.TelegramUserId);
             if (res != null)
-                if (res.CurrentState == "NotWaiting")
-                {
-                    res.CurrentState = "Waiting";
-                }
-                else
-                {
-                    res.CurrentState = "NotWaiting";
-                }
+                res.CurrentState = res.CurrentState == "NotWaiting" ? "Waiting" : "NotWaiting";
             await db.SaveChangesAsync();
         }
     }
