@@ -56,8 +56,8 @@ namespace TelegramBotApi.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<string>("CurrentState")
-                        .HasColumnType("TEXT");
+                    b.Property<int>("CurrentState")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("TelegramUserId");
 

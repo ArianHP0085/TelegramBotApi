@@ -9,6 +9,14 @@ namespace TelegramBotApi.Data
         public List<File>? Files { get; set; }
 
         // وضعیت فعلی کاربر (مثلاً "WaitingForFile" یا null)
-        public string? CurrentState { get; set; } = "NotWaiting";
+        public UserState CurrentState { get; set; } = UserState.NotWaiting;
+
+
+
+        public enum UserState
+        {
+            NotWaiting = 0,
+            Waiting = 1
+        }
     }
 }

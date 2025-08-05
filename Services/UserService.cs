@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Telegram.Bot.Types;
 using TelegramBotApi.Data;
+using static TelegramBotApi.Data.TelegramUser;
 
 namespace TelegramBotApi.Services
 {
@@ -28,7 +29,7 @@ namespace TelegramBotApi.Services
         {
             var res = await db.TelegramUsers.FirstOrDefaultAsync(u => u.TelegramUserId == user.TelegramUserId);
             if (res != null)
-                res.CurrentState = res.CurrentState == "NotWaiting" ? "Waiting" : "NotWaiting";
+                res.CurrentState = res.CurrentState == UserState.NotWaiting ? UserState.Waiting: UserState.NotWaiting;
             await db.SaveChangesAsync();
         }
     }
